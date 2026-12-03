@@ -24,12 +24,17 @@ const Usage = Schema.Struct({
 
 const noUsage = { requests: 0, shown: 0, used: 0, tokens: 0, cost: 0 }
 
+/** Turns already asked, as ids only, so no window and no reload pays twice for one turn. */
+const Asked = Schema.Struct({ turns: Schema.Array(Schema.String) })
+const ASKED_LIMIT = 500
+
 const definition = Plugin.define({
   icons: { spark },
   stores: {
     settings: Store.global(Settings, { enabled: false, decided: false }),
     // Counts only: no prompt, suggestion or draft text is ever stored.
     usage: Store.global(Usage, noUsage),
+    asked: Store.global(Asked, { turns: [] }),
   },
   i18n: { en, pl },
 })
@@ -80,6 +85,7 @@ export default Plugin.define({
   setup(ctx) {
     const settings = ctx.stores.settings
     const usage = ctx.stores.usage
+    const asked = ctx.stores.asked
     const [state, setState] = createSignal(initialState(settings.value.enabled))
     const inFlight = new Map<number, AbortController>()
 
@@ -107,6 +113,8 @@ export default Plugin.define({
     )
 
     const composerText = () => ctx.screen.current()?.composer.text() ?? ""
+    // False in shell mode and in a subagent's session: the prompt is not a message to the agent there.
+    const promptMode = () => ctx.screen.current()?.composer.quotable() ?? false
 
     const dispatch = (event: Event, session?: MountedSession) => {
       const previous = untrack(state)
@@ -128,7 +136,6 @@ export default Plugin.define({
 
       if (effect.type === "usage") {
         usage.update((draft) => {
-          draft.requests += 1
           draft.tokens += effect.tokens
           draft.cost += effect.cost
 
@@ -143,9 +150,10 @@ export default Plugin.define({
       if (effect.type === "insert") {
         const composer = ctx.screen.current()?.composer
 
-        // Checked again at the last moment: a draft typed since the pill showed is never overwritten.
+        // Checked again at the last moment, and inserted rather than set: a draft that loads or is typed meanwhile is
+        // kept, never replaced.
         if (!composer || ctx.sessions.current()?.key !== effect.key || composer.text().trim()) return
-        composer.setText(effect.text)
+        composer.insert(effect.text)
         composer.focus()
         usage.update((draft) => {
           draft.used += 1
@@ -161,6 +169,19 @@ export default Plugin.define({
 
     const generate = (session: MountedSession, effect: Extract<Effect, { type: "generate" }>) => {
       const controller = new AbortController()
+      const id = turnID(effect.key, effect.turn)
+
+      // Claimed and counted before the request leaves: an aborted request may still be billed.
+      asked.update((draft) => {
+        draft.turns = [...draft.turns.filter((item) => item !== id), id].slice(-ASKED_LIMIT)
+
+        return undefined
+      })
+      usage.update((draft) => {
+        draft.requests += 1
+
+        return undefined
+      })
 
       inFlight.set(effect.attempt, controller)
       session.server.client.session
@@ -200,15 +221,16 @@ export default Plugin.define({
       () => {
         const target = routed()
 
-        if (!target?.turn || !attentive() || !state().enabled) return undefined
+        if (!target?.turn || !attentive() || !state().enabled || !promptMode()) return undefined
 
         return composerText().trim() ? undefined : turnID(target.key, target.turn)
       },
       (id) => {
         const session = untrack(() => ctx.sessions.current())
         const { key, turn } = parseTurnID(id)
+        const before = untrack(() => asked.value.turns.includes(id))
 
-        if (session?.key === key) dispatch({ type: "turn.eligible", key, turn }, session)
+        if (session?.key === key) dispatch({ type: "turn.eligible", key, turn, asked: before }, session)
       },
     )
 
@@ -252,12 +274,26 @@ export default Plugin.define({
       if (!session) return undefined
       const target = routed()
 
-      if (target?.key !== session.key || composerText().trim()) return undefined
+      if (target?.key !== session.key || composerText().trim() || !promptMode()) return undefined
 
       return suggestion(state(), session.key, target.turn)
     }
 
-    const keyLabel = () => ctx.keybinds.keys(ctx.keybinds.keybind(`${ctx.id}.use`)[0] ?? "tab").join("+")
+    // The shortcuts as the user bound them, or nothing when a command is unbound.
+    const shortcut = (command: string) => {
+      const bind = ctx.keybinds.keybind(`${ctx.id}.${command}`)[0]
+
+      return bind ? ctx.keybinds.keys(bind).join("") : undefined
+    }
+
+    const hint = () => {
+      const use = shortcut("use")
+      const dismiss = shortcut("dismiss")
+
+      return [use && ctx.t("pill.use", { key: use }), dismiss && ctx.t("pill.dismiss", { key: dismiss })]
+        .filter(Boolean)
+        .join(" ")
+    }
 
     const setEnabled = (enabled: boolean) => settings.set({ enabled, decided: true })
 
@@ -266,7 +302,7 @@ export default Plugin.define({
       if (settings.value.enabled || settings.value.decided) return false
       const target = routed()
 
-      return target?.key === session.key && !!target.turn && !composerText().trim()
+      return target?.key === session.key && !!target.turn && !composerText().trim() && promptMode()
     }
 
     ctx.add(ComposerPill, {
@@ -278,7 +314,7 @@ export default Plugin.define({
           return {
             label: text,
             icon: ctx.icons.spark,
-            title: `${text}\n\n${ctx.t("pill.title", { key: keyLabel() })}`,
+            title: [text, ctx.t("pill.title"), hint()].filter(Boolean).join("\n"),
             run: () => dispatch({ type: "used", key: input.session.key }),
           }
         }
@@ -331,7 +367,8 @@ export default Plugin.define({
         run: () => {
           const session = ctx.sessions.current()
 
-          if (!session || !visible(session)) return false
+          // Esc outside the prompt, or with nothing shown, keeps its usual job.
+          if (!session || !ctx.screen.current()?.composer.focused() || !visible(session)) return false
           dispatch({ type: "dismissed", key: session.key })
         },
       }

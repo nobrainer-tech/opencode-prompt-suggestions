@@ -8,11 +8,12 @@
  *
  *   OPENCODE_SOURCE=/path/to/opencode bun e2e/desktop.ts
  *
- * Optional: OPENCODE_SERVER_VERSION (default 2.4.4), E2E_SCREENSHOTS=<dir> to keep screenshots, E2E_DEMO=1 to switch
+ * Optional: OPENCODE_SERVER_VERSION (default 2.4.4), OPENCODE_BIN (a CLI to create the test session; default: the one in
+ * OpenCode Desktop on macOS), E2E_SCREENSHOTS=<dir> to keep screenshots, E2E_DEMO=1 to switch
  * the app to English and a compact window first (for the README images).
  */
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, rmdirSync, statSync, writeFileSync } from "node:fs"
-import { homedir, tmpdir } from "node:os"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { chromium, type Page } from "playwright"
 import { REPLY, SUGGESTION, startMockLlm } from "./mock-llm"
@@ -21,6 +22,8 @@ import pl from "../src/i18n/pl"
 
 const source = process.env.OPENCODE_SOURCE
 const version = process.env.OPENCODE_SERVER_VERSION ?? "2.4.4"
+// Creates the test session before the app starts; any OpenCode CLI of the same major version works.
+const cli = process.env.OPENCODE_BIN ?? "/Applications/OpenCode.app/Contents/Resources/opencode-cli"
 const shots = process.env.E2E_SCREENSHOTS
 const demo = process.env.E2E_DEMO === "1"
 const port = 9300 + Math.floor(Math.random() * 500)
@@ -28,6 +31,28 @@ const port = 9300 + Math.floor(Math.random() * 500)
 if (!source) throw new Error("Set OPENCODE_SOURCE to an OpenCode source checkout with `bun install` done")
 
 const either = (key: keyof typeof en) => new RegExp(`^(?:${[en[key], pl[key]].map(RegExp.escape).join("|")})$`)
+
+/** Every process below `pid`, from one `ps` snapshot. */
+function descendants(pid: number): number[] {
+  const children = new Map<number, number[]>()
+
+  for (const line of Bun.spawnSync(["ps", "-axo", "pid=,ppid="]).stdout.toString().split("\n")) {
+    const [child, parent] = line.trim().split(/\s+/).map(Number)
+
+    if (child && parent) children.set(parent, [...(children.get(parent) ?? []), child])
+  }
+  const found: number[] = []
+  const queue = [pid]
+
+  while (queue.length) {
+    const next = children.get(queue.shift() ?? 0) ?? []
+
+    found.push(...next)
+    queue.push(...next)
+  }
+
+  return found
+}
 
 const failures: string[] = []
 const check = (name: string, ok: boolean, detail = "") => {
@@ -48,16 +73,22 @@ async function until<T>(read: () => Promise<T>, done: (value: T) => boolean, ms 
   return value
 }
 
-// The first launch's onboarding makes a default project folder in ~/Documents, named in the app's language. Remove
-// afterwards only folders this run made that are still empty.
-const documents = join(homedir(), "Documents")
-const listDocuments = () => new Set(existsSync(documents) ? readdirSync(documents) : [])
-const documentsBefore = listDocuments()
-
 const root = mkdtempSync(join(tmpdir(), "prompt-suggestions-desktop-"))
+const project = join(root, "project")
 const llm = startMockLlm()
+const isolated = {
+  XDG_CONFIG_HOME: join(root, "config"),
+  XDG_DATA_HOME: join(root, "data"),
+  XDG_STATE_HOME: join(root, "state"),
+  XDG_CACHE_HOME: join(root, "cache"),
+}
 
 mkdirSync(join(root, "config", "opencode"), { recursive: true })
+mkdirSync(join(root, "desktop"), { recursive: true })
+mkdirSync(project)
+writeFileSync(join(project, "README.md"), "# Parser\n")
+// Onboarding counts as done, so the app never creates a default project in the user's Documents folder.
+writeFileSync(join(root, "desktop", "opencode.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true }))
 writeFileSync(
   join(root, "config", "opencode", "opencode.json"),
   JSON.stringify({
@@ -77,6 +108,36 @@ writeFileSync(
     },
   }),
 )
+
+// The test session lives in the isolated profile; a short-lived private server creates it before the app starts.
+async function createSession() {
+  const serverPort = 4300 + Math.floor(Math.random() * 600)
+  const password = "e2e"
+  const server = Bun.spawn([cli, "serve", "--port", String(serverPort)], {
+    cwd: project,
+    env: { ...process.env, ...isolated, OPENCODE_PASSWORD: password },
+    stdout: "ignore",
+    stderr: "ignore",
+  })
+  const headers = { authorization: `Basic ${btoa(`opencode:${password}`)}`, "content-type": "application/json" }
+  const url = `http://127.0.0.1:${serverPort}`
+
+  try {
+    await until(() => fetch(`${url}/api/info`, { headers }).then((response) => response.ok, () => false), Boolean, 60_000)
+    const created = await fetch(`${url}/api/session`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title: "Parser session", location: { directory: project } }),
+    })
+
+    if (!created.ok) throw new Error(`Could not create the test session: ${created.status}`)
+  } finally {
+    server.kill()
+    await server.exited
+  }
+}
+
+await createSession()
 
 const desktop = Bun.spawn(["bun", "run", "dev", "--download-server", version], {
   cwd: join(source, "packages", "desktop"),
@@ -118,8 +179,9 @@ try {
   }
   const replies = () => page.getByText(REPLY, { exact: true }).count()
 
-  await composer.waitFor({ timeout: 60_000 })
-  await page.waitForTimeout(3000)
+  await page.getByText("Parser session").first().click({ timeout: 60_000 })
+  await composer.waitFor({ timeout: 30_000 })
+  await page.waitForTimeout(2000)
 
   if (demo) {
     await page.keyboard.press("Meta+Comma")
@@ -191,13 +253,42 @@ try {
   check("clearing the prompt does not bring it back", (await suggestion.count()) === 0)
   check("nor ask again", calls() === 3, `requests ${calls()}`)
 
-  // 6. NONE shows nothing, and Tab then keeps its usual job.
+  // 6. Shell mode is not a message to the agent: the pill hides and Tab inserts nothing. A reload asks nothing again.
+  await send("Next")
+  await until(replies, (count) => count === 4, 15_000)
+  await suggestion.waitFor({ timeout: 15_000 })
+  await composer.click()
+  await page.keyboard.type("!")
+  await page.waitForTimeout(500)
+  check("shell mode hides the suggestion", (await suggestion.count()) === 0)
+  await page.keyboard.press("Tab")
+  await page.waitForTimeout(300)
+  check("Tab in shell mode inserts nothing", !(await composer.innerText()).includes(SUGGESTION))
+  // Tab moved focus on, as it should with no suggestion shown. Esc in the prompt leaves shell mode: the plugin leaves
+  // Esc to the app there too.
+  check("Tab in shell mode keeps its usual job", !(await composer.evaluate((element) => element === document.activeElement)))
+  await composer.click()
+  await page.keyboard.press("Escape")
+  await page.waitForTimeout(300)
+  await page.keyboard.press("Meta+Comma")
+  await page.getByText(either("settings.title")).first().click()
+  const toggle = page.locator('[data-component="settings-row"][data-action="enabled"] [data-slot="switch-control"]')
+
+  await toggle.click()
+  await page.waitForTimeout(500)
+  await toggle.click()
+  await page.keyboard.press("Escape")
+  await composer.waitFor({ timeout: 10_000 })
+  await page.waitForTimeout(3000)
+  check("turning it off and on never asks for the same turn again", calls() === 4, `requests ${calls()}`)
+
+  // 7. NONE shows nothing, and Tab then keeps its usual job.
   await fetch(llm.url.replace(/\/v1$/, "/control/none"))
   await send("Thanks")
-  await until(replies, (count) => count === 4, 15_000)
-  await until(async () => calls(), (count) => count === 4, 15_000)
+  await until(replies, (count) => count === 5, 15_000)
+  await until(async () => calls(), (count) => count === 5, 15_000)
   await page.waitForTimeout(1000)
-  check("a turn with no clear next step shows nothing", (await suggestion.count()) === 0 && calls() === 4)
+  check("a turn with no clear next step shows nothing", (await suggestion.count()) === 0 && calls() === 5)
   await composer.click()
   await page.keyboard.press("Tab")
   await page.waitForTimeout(300)
@@ -212,11 +303,11 @@ try {
 
   check(
     "suggestion requests never add to the conversation",
-    (await replies()) === 4 && (await page.getByText(SUGGESTION, { exact: true }).count()) === 1,
+    (await replies()) === 5 && (await page.getByText(SUGGESTION, { exact: true }).count()) === 1,
   )
   await shot("4-none")
 
-  // 7. The settings page counts every request, shown or not.
+  // 8. The settings page counts every request, shown or not.
   await page.keyboard.press("Meta+Comma")
   await page.getByText(either("settings.title")).first().click()
   const requests = page.getByText(either("settings.usage.requests")).locator("xpath=ancestor::*[2]")
@@ -224,20 +315,36 @@ try {
   await requests.waitFor({ timeout: 10_000 })
   const row = await requests.innerText()
 
-  check("settings count every request", /\b4\b/.test(row), row.replace(/\s+/g, " "))
+  check("settings count every request", /\b5\b/.test(row), row.replace(/\s+/g, " "))
   await shot("5-settings")
   await browser.close()
+} catch (error) {
+  failures.push(error instanceof Error ? error.message.split("\n")[0] ?? "error" : String(error))
+  console.log(`FAIL  ${failures.at(-1)}`)
+
+  if (shots) {
+    const page = (await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => undefined))
+      ?.contexts()
+      .flatMap((context) => context.pages())[0]
+
+    await page?.screenshot({ path: join(shots, "failure.png") }).catch(() => undefined)
+  }
 } finally {
+  // `bun run dev` does not take Electron, its helpers or the app's server down with it, and once it exits they are
+  // reparented, so the whole tree is collected first. Helpers and the server also name the test root in their
+  // command lines, which catches anything started after the snapshot.
+  const tree = descendants(desktop.pid)
+
   desktop.kill()
   await desktop.exited
+  for (const signal of ["TERM", "KILL"]) {
+    tree.forEach((pid) => Bun.spawnSync(["kill", `-${signal}`, String(pid)]))
+    Bun.spawnSync(["pkill", `-${signal}`, "-f", root])
+    await Bun.sleep(1000)
+  }
   llm.server.stop(true)
   rmSync(root, { recursive: true, force: true })
 
-  for (const name of listDocuments()) {
-    const folder = join(documents, name)
-
-    if (!documentsBefore.has(name) && statSync(folder).isDirectory() && readdirSync(folder).length === 0) rmdirSync(folder)
-  }
 }
 
 console.log(failures.length ? `\n${failures.length} failed` : "\nall passed")

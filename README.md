@@ -52,12 +52,14 @@ It asks only when a suggestion can be useful:
 
 - the turn ended normally (not cut off, failed or waiting on a tool, permission or question);
 - the session is a main session, not a subagent;
-- the prompt is empty;
-- this OpenCode window has focus, so two windows on one session never pay twice.
+- the prompt is empty and in normal mode (not shell mode);
+- this OpenCode window has focus.
 
-A turn is asked once. Once you use, dismiss or type over its suggestion, or the model has no clear next step, that
-turn stays quiet. **Settings › Prompt suggestions** counts requests, tokens and cost, including requests whose
-suggestion was never shown. The plugin stores only those counts, never prompt or suggestion text.
+A turn is asked once, even across windows, reloads and turning the feature off and on: the plugin keeps the ids of
+turns it already asked. Once you use, dismiss or type over a suggestion, or the model has no clear next step, that
+turn stays quiet. **Settings › Prompt suggestions** counts every request when it is sent, and the tokens and cost of
+every reply that arrives, including replies that were never shown. The plugin stores only those counts and turn ids,
+never prompt or suggestion text.
 
 <img src="docs/settings.png" alt="Settings page with the switch and usage counts" width="560">
 
@@ -79,8 +81,9 @@ bun run build     # dist/gui-experimental.cjs
 
 `bun run e2e` drives a real OpenCode Desktop window: it starts the desktop app from an OpenCode source checkout
 (`OPENCODE_SOURCE=/path/to/opencode`, with `bun install` done) in an isolated test profile, with a deterministic
-local model, and checks the whole flow: the in-place offer, one request per turn, Tab, Esc, typing over, a turn with
-no next step, Tab keeping its usual job, a clean conversation history and the usage counts. Release builds of the
+local model, and checks the whole flow: the in-place offer, one request per turn, Tab, Esc, typing over, shell mode, turning the
+feature off and on, a turn with no next step, Tab keeping its usual job, a clean conversation history and the usage
+counts. Release builds of the
 desktop app do not allow remote control, so the test needs the source checkout.
 
 To try a local build, list the checkout's absolute path in `plugins`. OpenCode reloads the GUI when the bundle

@@ -1,5 +1,7 @@
 export default {
-  "pill.title": "Suggested next message. {{key}} to use, Esc to dismiss.",
+  "pill.title": "Suggested next message.",
+  "pill.use": "{{key}} to use it.",
+  "pill.dismiss": "{{key}} to dismiss it.",
   "offer.label": "Suggest my next message?",
   "offer.title": "Prompt suggestions",
   "offer.on": "Turn on",

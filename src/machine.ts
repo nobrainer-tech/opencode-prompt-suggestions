@@ -13,10 +13,11 @@ export type Effect =
   | { readonly type: "generate"; readonly key: string; readonly turn: string; readonly attempt: number }
   | { readonly type: "abort"; readonly attempt: number }
   | { readonly type: "insert"; readonly key: string; readonly text: string }
+  /** What a reply cost. The request itself is counted when it is sent (`generate`), whether or not a reply comes. */
   | { readonly type: "usage"; readonly cost: number; readonly tokens: number; readonly shown: boolean }
 
 /** Why a turn ended without a suggestion on screen. */
-export type Outcome = "used" | "dismissed" | "typed" | "empty" | "failed" | "late"
+export type Outcome = "used" | "dismissed" | "typed" | "empty" | "failed" | "late" | "asked"
 
 export type Entry =
   | { readonly status: "requesting"; readonly turn: string; readonly attempt: number }
@@ -30,8 +31,12 @@ export interface State {
 }
 
 export type Event =
-  /** The routed session is idle on a finished assistant turn and every other condition to suggest holds. */
-  | { readonly type: "turn.eligible"; readonly key: string; readonly turn: string }
+  /**
+   * The routed session is idle on a finished assistant turn and every other condition to suggest holds. `asked` is
+   * true when this turn was already asked before, in this window or another one, or before a reload: it then settles
+   * without a request, so one turn is never paid for twice.
+   */
+  | { readonly type: "turn.eligible"; readonly key: string; readonly turn: string; readonly asked: boolean }
   /** The session started working again, or its latest turn can no longer get a suggestion for now. */
   | { readonly type: "turn.ineligible"; readonly key: string }
   | {
@@ -83,6 +88,12 @@ export function transition(state: State, event: Event): Result {
 
       // One request per turn: a turn that is requesting, showing or settled is never asked again.
       if (entry?.turn === event.turn) return unchanged(state)
+
+      if (event.asked)
+        return {
+          state: withEntry(state, event.key, { status: "settled", turn: event.turn, outcome: "asked" }),
+          effects: abortOf(entry),
+        }
       const attempt = state.attempt + 1
 
       return {

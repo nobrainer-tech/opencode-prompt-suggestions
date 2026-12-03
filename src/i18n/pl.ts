@@ -1,5 +1,7 @@
 export default {
-  "pill.title": "Proponowana następna wiadomość. {{key}}, żeby użyć, Esc, żeby odrzucić.",
+  "pill.title": "Proponowana następna wiadomość.",
+  "pill.use": "{{key}}, żeby użyć.",
+  "pill.dismiss": "{{key}}, żeby odrzucić.",
   "offer.label": "Podpowiadać następną wiadomość?",
   "offer.title": "Podpowiedzi wiadomości",
   "offer.on": "Włącz",

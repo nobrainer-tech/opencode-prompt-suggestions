@@ -25,8 +25,8 @@ describe("one request per finished turn", () => {
   test("an eligible turn asks once, even when the condition is reported again", () => {
     const { state, effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
     )
 
     expect(effects).toEqual([{ type: "generate", key: "s1", turn: "m1", attempt: 1 }])
@@ -34,13 +34,13 @@ describe("one request per finished turn", () => {
   })
 
   test("a disabled plugin never asks", () => {
-    const { effects } = run(initialState(false), { type: "turn.eligible", key: "s1", turn: "m1" })
+    const { effects } = run(initialState(false), { type: "turn.eligible", key: "s1", turn: "m1", asked: false })
 
     expect(effects).toEqual([])
   })
 
   test("the reply shows for its own turn only", () => {
-    const { state } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1" }, reply(1, "Run the tests"))
+    const { state } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1", asked: false }, reply(1, "Run the tests"))
 
     expect(suggestion(state, "s1", "m1")).toBe("Run the tests")
     expect(suggestion(state, "s1", "m2")).toBeUndefined()
@@ -50,8 +50,8 @@ describe("one request per finished turn", () => {
   test("a new turn cancels the old request and asks for the new one", () => {
     const { effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s1", turn: "m2" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
+      { type: "turn.eligible", key: "s1", turn: "m2", asked: false },
     )
 
     expect(effects).toEqual([
@@ -59,6 +59,15 @@ describe("one request per finished turn", () => {
       { type: "abort", attempt: 1 },
       { type: "generate", key: "s1", turn: "m2", attempt: 2 },
     ])
+  })
+})
+
+describe("a turn asked before is never paid for twice", () => {
+  test("a turn another window or an earlier load already asked settles without a request", () => {
+    const { state, effects } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1", asked: true })
+
+    expect(effects).toEqual([])
+    expect(state.entries.s1).toEqual({ status: "settled", turn: "m1", outcome: "asked" })
   })
 })
 
@@ -70,10 +79,10 @@ describe("a settled turn stays quiet", () => {
     test(`${name} while showing: hidden and never asked again for that turn`, () => {
       const { state, effects } = run(
         initialState(true),
-        { type: "turn.eligible", key: "s1", turn: "m1" },
+        { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
         reply(1, "Run the tests"),
         event,
-        { type: "turn.eligible", key: "s1", turn: "m1" },
+        { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
       )
 
       expect(suggestion(state, "s1", "m1")).toBeUndefined()
@@ -83,7 +92,7 @@ describe("a settled turn stays quiet", () => {
     test(`${name} while requesting: the request is cancelled and its late reply is not shown`, () => {
       const { state, effects } = run(
         initialState(true),
-        { type: "turn.eligible", key: "s1", turn: "m1" },
+        { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
         event,
         reply(1, "Run the tests"),
       )
@@ -97,7 +106,7 @@ describe("a settled turn stays quiet", () => {
     const { effects } = run(
       initialState(true),
       { type: "typed", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
     )
 
     expect(effects).toEqual([])
@@ -107,9 +116,9 @@ describe("a settled turn stays quiet", () => {
     for (const end of [reply(1, undefined), { type: "generate.failed", key: "s1", attempt: 1 } as const]) {
       const { state, effects } = run(
         initialState(true),
-        { type: "turn.eligible", key: "s1", turn: "m1" },
+        { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
         end,
-        { type: "turn.eligible", key: "s1", turn: "m1" },
+        { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
       )
 
       expect(suggestion(state, "s1", "m1")).toBeUndefined()
@@ -118,7 +127,7 @@ describe("a settled turn stays quiet", () => {
   })
 
   test("a reply that arrives after the user moved on is not shown", () => {
-    const { state } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1" }, reply(1, "Run it", false))
+    const { state } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1", asked: false }, reply(1, "Run it", false))
 
     expect(suggestion(state, "s1", "m1")).toBeUndefined()
     expect(state.entries.s1).toEqual({ status: "settled", turn: "m1", outcome: "late" })
@@ -129,7 +138,7 @@ describe("using a suggestion", () => {
   test("inserts the text once and settles the turn", () => {
     const { state, effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
       reply(1, "Run the tests"),
       { type: "used", key: "s1" },
       { type: "used", key: "s1" },
@@ -142,7 +151,7 @@ describe("using a suggestion", () => {
   })
 
   test("nothing is inserted while no suggestion shows", () => {
-    const { effects } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1" }, { type: "used", key: "s1" })
+    const { effects } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1", asked: false }, { type: "used", key: "s1" })
 
     expect(effects.some((effect) => effect.type === "insert")).toBe(false)
   })
@@ -152,8 +161,8 @@ describe("usage is counted for every reply", () => {
   test("shown, empty and superseded replies all report their cost", () => {
     const { effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s1", turn: "m2" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
+      { type: "turn.eligible", key: "s1", turn: "m2", asked: false },
       reply(1, "stale"),
       reply(2, undefined),
     )
@@ -165,7 +174,7 @@ describe("usage is counted for every reply", () => {
   })
 
   test("a shown reply is reported as shown", () => {
-    const { effects } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1" }, reply(1, "Run it"))
+    const { effects } = run(initialState(true), { type: "turn.eligible", key: "s1", turn: "m1", asked: false }, reply(1, "Run it"))
 
     expect(effects).toContainEqual({ type: "usage", cost: 0.002, tokens: 900, shown: true })
   })
@@ -175,11 +184,11 @@ describe("lifecycle", () => {
   test("turning the plugin off cancels every request and forgets every suggestion", () => {
     const { state, effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s2", turn: "m9" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
+      { type: "turn.eligible", key: "s2", turn: "m9", asked: false },
       reply(1, "Run it"),
       { type: "enabled.changed", enabled: false },
-      { type: "turn.eligible", key: "s3", turn: "m3" },
+      { type: "turn.eligible", key: "s3", turn: "m3", asked: false },
     )
 
     expect(effects).toContainEqual({ type: "abort", attempt: 2 })
@@ -190,7 +199,7 @@ describe("lifecycle", () => {
   test("a session that starts working again drops its request", () => {
     const { state, effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
       { type: "turn.ineligible", key: "s1" },
     )
 
@@ -201,11 +210,11 @@ describe("lifecycle", () => {
   test("a moment of ineligibility never lets a settled turn be asked again", () => {
     const { effects } = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
       reply(1, "Run it"),
       { type: "dismissed", key: "s1" },
       { type: "turn.ineligible", key: "s1" },
-      { type: "turn.eligible", key: "s1", turn: "m1" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
     )
 
     expect(effects.filter((effect) => effect.type === "generate")).toHaveLength(1)
@@ -214,8 +223,8 @@ describe("lifecycle", () => {
   test("pruning and disposal cancel only what is running", () => {
     const pruned = run(
       initialState(true),
-      { type: "turn.eligible", key: "s1", turn: "m1" },
-      { type: "turn.eligible", key: "s2", turn: "m2" },
+      { type: "turn.eligible", key: "s1", turn: "m1", asked: false },
+      { type: "turn.eligible", key: "s2", turn: "m2", asked: false },
       { type: "sessions.pruned", keep: new Set(["s2"]) },
     )
 
