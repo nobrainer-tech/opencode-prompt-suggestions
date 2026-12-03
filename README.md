@@ -6,7 +6,7 @@ prompt suggestions and Codex calls composer predictions.
 When the agent finishes a turn, a small pill above the prompt shows the message you are most likely to send next.
 Press **Tab** to put it in the prompt, edit it if you like, and send it yourself. Nothing is ever sent for you.
 
-![A suggestion above the prompt, then Tab puts it in](docs/demo.gif)
+![A suggestion above the prompt, then Tab puts it in](https://raw.githubusercontent.com/nobrainer-tech/opencode-prompt-suggestions/main/docs/demo.gif)
 
 Real suggestions from Claude Sonnet 5.5, in the language of the conversation:
 
@@ -62,7 +62,7 @@ turn stays quiet. **Settings › Prompt suggestions** counts every request when 
 every reply that arrives, including replies that were never shown. The plugin stores only those counts and turn ids,
 never prompt or suggestion text.
 
-<img src="docs/settings.png" alt="Settings page with the switch and usage counts" width="560">
+<img src="https://raw.githubusercontent.com/nobrainer-tech/opencode-prompt-suggestions/main/docs/settings.png" alt="Settings page with the switch and usage counts" width="560">
 
 ## How it works
 
