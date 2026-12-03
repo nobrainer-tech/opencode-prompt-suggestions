@@ -1,0 +1,26 @@
+export default {
+  "pill.title": "Proponowana następna wiadomość. {{key}}, żeby użyć, Esc, żeby odrzucić.",
+  "offer.label": "Podpowiadać następną wiadomość?",
+  "offer.title": "Podpowiedzi wiadomości",
+  "offer.on": "Włącz",
+  "offer.on.detail": "Jedno krótkie zapytanie do modelu tej sesji po każdej turze",
+  "offer.off": "Nie teraz",
+  "command.use": "Użyj proponowanej wiadomości",
+  "command.dismiss": "Odrzuć proponowaną wiadomość",
+  "command.toggle.on": "Włącz podpowiedzi wiadomości",
+  "command.toggle.off": "Wyłącz podpowiedzi wiadomości",
+  "settings.title": "Podpowiedzi wiadomości",
+  "settings.description":
+    "Gdy agent skończy turę, wtyczka proponuje wiadomość, którą najpewniej wyślesz jako następną. Tab wstawia ją do pola; nic nie zostaje wysłane, dopóki sam jej nie wyślesz.",
+  "settings.enabled": "Podpowiadaj następną wiadomość",
+  "settings.enabled.description":
+    "Po każdej skończonej turze idzie jedno krótkie zapytanie do modelu tej sesji, z jej kontekstem, więc dostawca może za nie naliczyć opłatę. Nic nie trafia do rozmowy.",
+  "settings.usage": "Zużycie na tym komputerze",
+  "settings.usage.requests": "Zapytania",
+  "settings.usage.shown": "Pokazane podpowiedzi",
+  "settings.usage.used": "Użyte podpowiedzi",
+  "settings.usage.tokens": "Tokeny",
+  "settings.usage.cost": "Koszt",
+  "settings.usage.reset": "Wyzeruj",
+  "toast.failed": "Brak podpowiedzi: {{message}}",
+} as const

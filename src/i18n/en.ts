@@ -1,0 +1,26 @@
+export default {
+  "pill.title": "Suggested next message. {{key}} to use, Esc to dismiss.",
+  "offer.label": "Suggest my next message?",
+  "offer.title": "Prompt suggestions",
+  "offer.on": "Turn on",
+  "offer.on.detail": "One short request to this session's model after each turn",
+  "offer.off": "Not now",
+  "command.use": "Use suggested message",
+  "command.dismiss": "Dismiss suggested message",
+  "command.toggle.on": "Turn on prompt suggestions",
+  "command.toggle.off": "Turn off prompt suggestions",
+  "settings.title": "Prompt suggestions",
+  "settings.description":
+    "After the agent finishes a turn, suggest the message you are most likely to send next. Tab puts it in the prompt; nothing is sent until you send it.",
+  "settings.enabled": "Suggest my next message",
+  "settings.enabled.description":
+    "Each finished turn makes one short request to the session's own model, with the session's context, so your provider may charge for it. Nothing is added to the conversation.",
+  "settings.usage": "Usage on this computer",
+  "settings.usage.requests": "Requests",
+  "settings.usage.shown": "Suggestions shown",
+  "settings.usage.used": "Suggestions used",
+  "settings.usage.tokens": "Tokens",
+  "settings.usage.cost": "Cost",
+  "settings.usage.reset": "Reset",
+  "toast.failed": "No suggestion: {{message}}",
+} as const

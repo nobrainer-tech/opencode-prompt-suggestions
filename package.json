@@ -1,0 +1,50 @@
+{
+  "name": "opencode-prompt-suggestions",
+  "version": "0.1.0",
+  "description": "Suggests your next message in OpenCode Desktop after each turn. Tab to use it.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "prompt-suggestions",
+    "autocomplete"
+  ],
+  "exports": {
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "e2e": "bun e2e/desktop.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "effect": "4.1.0",
+    "playwright": "1.57.0",
+    "solid-js": "^1.9.9",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0",
+    "vite-plugin-solid": "^2.11.10",
+    "@opencode/plugin": "2.4.4"
+  },
+  "author": "Arkadiusz Mastalerz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nobrainer-tech/opencode-prompt-suggestions.git"
+  },
+  "homepage": "https://github.com/nobrainer-tech/opencode-prompt-suggestions#readme",
+  "bugs": {
+    "url": "https://github.com/nobrainer-tech/opencode-prompt-suggestions/issues"
+  },
+  "engines": {
+    "opencode": ">=2.4.0"
+  }
+}
