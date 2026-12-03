@@ -1,6 +1,7 @@
 # opencode-prompt-suggestions
 
-Suggests your next message in [OpenCode](https://opencode.ai) Desktop, the way Codex and Claude do.
+Your next message, suggested after every turn in [OpenCode](https://opencode.ai) Desktop: what Claude Code calls
+prompt suggestions and Codex calls composer predictions.
 
 When the agent finishes a turn, a small pill above the prompt shows the message you are most likely to send next.
 Press **Tab** to put it in the prompt, edit it if you like, and send it yourself. Nothing is ever sent for you.

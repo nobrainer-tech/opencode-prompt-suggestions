@@ -1,13 +1,19 @@
 {
   "name": "opencode-prompt-suggestions",
   "version": "0.1.0",
-  "description": "Suggests your next message in OpenCode Desktop after each turn. Tab to use it.",
+  "description": "Your next message, suggested after every turn in OpenCode Desktop, like Claude Code's prompt suggestions and Codex's composer predictions. Tab to use it.",
   "type": "module",
   "license": "MIT",
   "keywords": [
     "opencode",
     "opencode-plugin",
+    "opencode-desktop",
     "prompt-suggestions",
+    "composer-predictions",
+    "next-prompt",
+    "ghost-text",
+    "claude-code",
+    "codex",
     "autocomplete"
   ],
   "exports": {
