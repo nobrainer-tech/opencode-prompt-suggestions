@@ -8,14 +8,16 @@ Press **Tab** to put it in the prompt, edit it if you like, and send it yourself
 
 ![A suggestion above the prompt, then Tab puts it in](https://raw.githubusercontent.com/nobrainer-tech/opencode-prompt-suggestions/main/docs/demo.gif)
 
-Real suggestions from Claude Sonnet 5.5, in the language of the conversation:
+Real suggestions from Claude Sonnet 5.5:
 
 | The agent's last reply | Suggestion |
 | --- | --- |
 | Fixed the crash on empty input; the tests have not run yet. | Run the tests now and tell me if anything fails. |
-| Dodałem endpoint /health, ale nie zrobiłem jeszcze commita. | Zrób teraz commita z tą zmianą. |
-| Two names for a NIP validator, which one do you want? | Pierwszą, isValidNip. |
+| Added the /health endpoint, but it is not committed yet. | Commit it with a short message and push it. |
+| Two names for an EU VAT number validator: which one do you want? | isValidEuVatNumber |
 | 4 | *(nothing: there is no clear next step)* |
+
+Suggestions follow the language of the conversation, and the plugin's interface is in English and Polish.
 
 ## Install
 

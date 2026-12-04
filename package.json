@@ -1,6 +1,6 @@
 {
   "name": "opencode-prompt-suggestions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your next message, suggested after every turn in OpenCode Desktop, like Claude Code's prompt suggestions and Codex's composer predictions. Tab to use it.",
   "type": "module",
   "license": "MIT",
