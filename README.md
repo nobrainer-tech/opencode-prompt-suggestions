@@ -98,7 +98,8 @@ OpenCode's plugin API does not yet let a plugin draw text inside the prompt itse
 above it rather than as inline ghost text. The upstream proposal is
 [anomalyco/opencode#56692](https://github.com/anomalyco/opencode/issues/56692).
 
-Third-party GUI plugins run in OpenCode Desktop only; the web app and the TUI do not load them. In the terminal,
+Checked in OpenCode Desktop 2.4.4 on macOS and on Windows 11, installed from npm. Third-party GUI plugins run in
+OpenCode Desktop only; the web app and the TUI do not load them. In the terminal,
 [opencode-autosuggestions](https://www.npmjs.com/package/opencode-autosuggestions) and
 [opencode-ghost](https://www.npmjs.com/package/opencode-ghost) show suggestions inside the TUI prompt. The TUI side of
 the same SDK request is [anomalyco/opencode#65338](https://github.com/anomalyco/opencode/issues/65338).
