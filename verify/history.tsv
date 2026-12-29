@@ -1,0 +1,18 @@
+ts	id	event	commit	hash	note	result
+2026-12-29T17:02:02Z	machine-invariant	add	8ccfa81	4a613b9582244863	At most one entry per session key, and one request per (key, turn): a turn already requesting, ready or settled is never asked again.	unchecked
+2026-12-29T17:02:05Z	machine-post	add	8ccfa81	4a613b9582244863	After generate.succeeded with current and non-empty text suggestion returns that text; after typed, used or dismissed it returns undefined.	unchecked
+2026-12-29T17:02:05Z	machine-pre	add	8ccfa81	4a613b9582244863	turn.eligible asks only for an enabled plugin and an unasked turn; asked turns settle without a generate effect; ineligible turns abort only a running request.	unchecked
+2026-12-29T17:02:05Z	machine-transition	add	8ccfa81	4a613b9582244863	Every event type of transition: only the asking turn yields a generate effect, used yields one insert effect, a reply always reports usage, and a settled turn is never re-asked by ineligibility.	unchecked
+2026-12-29T17:02:06Z	sanitize-invariant	add	8ccfa81	ef94f90d1364660d	sanitize never returns NONE, never an empty string, and never text longer than MAX_LENGTH (200).	unchecked
+2026-12-29T17:02:07Z	machine-invariant	run	8ccfa81	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:02:07Z	machine-post	run	8ccfa81	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:02:07Z	machine-pre	run	8ccfa81	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:02:07Z	machine-transition	run	8ccfa81	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:02:08Z	sanitize-invariant	run	8ccfa81	ef94f90d1364660d	exit 0, 0.1 s	holds
+2026-12-29T17:02:17Z	machine-invariant	mutate	8ccfa81	4a613b9582244863	killed 150, survived 150, invalid 0. 300 planted of 381 possible, seed 1. Report in verify/mutation/machine-invariant.txt	killed 150 of 300
+2026-12-29T17:02:25Z	machine-post	mutate	8ccfa81	4a613b9582244863	killed 150, survived 150, invalid 0. 300 planted of 381 possible, seed 1. Report in verify/mutation/machine-post.txt	killed 150 of 300
+2026-12-29T17:02:33Z	machine-pre	mutate	8ccfa81	4a613b9582244863	killed 150, survived 150, invalid 0. 300 planted of 381 possible, seed 1. Report in verify/mutation/machine-pre.txt	killed 150 of 300
+2026-12-29T17:02:39Z	machine-transition	mutate	8ccfa81	4a613b9582244863	killed 146, survived 154, invalid 0. 300 planted of 381 possible, seed 1. Report in verify/mutation/machine-transition.txt	killed 146 of 300
+2026-12-29T17:02:40Z	sanitize-invariant	mutate	8ccfa81	ef94f90d1364660d	killed 18, survived 11, invalid 0. 29 planted. Report in verify/mutation/sanitize-invariant.txt	killed 18 of 29
+2026-12-29T17:02:49Z	waived-gui-init-tsx	waive	8ccfa81		Host glue only: wires OpenCode services, stores, signals and settings page to the checked state machine; its only logic (composer/turn guards, send, insert) is in gui/machine.ts.	waived
+2026-12-29T17:02:49Z	waived-gui-prompt-ts	waive	8ccfa81		A constant prompt string sent to the model; no logic to state.	waived
