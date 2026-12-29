@@ -108,6 +108,7 @@ module.exports = plugin.defineWindow((ctx: WindowContext) => {
   let state: State = initialState(settings.Get().enabled)
   const inFlight = new Map<number, { abort: () => void }>()
   let disposed = false
+  let lastFailureToastAt = 0
 
   const setState = (next: State) => {
     state = next
@@ -185,6 +186,8 @@ module.exports = plugin.defineWindow((ctx: WindowContext) => {
     void refreshTarget()
   })
   Sessions.Changed?.Connect?.(() => {
+    const keep = new Set((Sessions.List?.() ?? []).map((s) => s.id))
+    if (keep.size > 0) dispatch({ type: "sessions.pruned", keep })
     void refreshTarget()
   })
   Server.OnEvent("session.updated", { allServers: true }).Connect(() => {
@@ -305,7 +308,11 @@ module.exports = plugin.defineWindow((ctx: WindowContext) => {
     if (disposed) return
     if (cancelled || !reply.ok || !reply.json?.data) {
       const message = reply.ok ? (reply.error ?? "failed") : (reply.error ?? reply.text ?? `HTTP ${reply.status}`)
-      if (!cancelled && message) Toast.Error(I18n.T("toast.failed", { message: String(message).slice(0, 160) }))
+      const nowMs = Date.now()
+      if (!cancelled && message && nowMs - lastFailureToastAt > 60_000) {
+        lastFailureToastAt = nowMs
+        Toast.Error(I18n.T("toast.failed", { message: String(message).slice(0, 160) }))
+      }
       dispatch({ type: "generate.failed", key: effect.key, attempt: effect.attempt })
       return
     }
@@ -329,6 +336,7 @@ module.exports = plugin.defineWindow((ctx: WindowContext) => {
     if (enabled !== state.enabled) dispatch({ type: "enabled.changed", enabled })
     evaluate()
     signalSettings()
+    toggleCommand?.Refresh()
   }
 
   // --- shortcuts, commands -----------------------------------------------------------------------
@@ -381,12 +389,20 @@ module.exports = plugin.defineWindow((ctx: WindowContext) => {
       dispatch({ type: "dismissed", key: target!.key })
     },
   })
-  ctx.AddCommand({
+  let toggleCommand: Contribution | undefined = undefined
+
+  toggleCommand = ctx.AddCommand({
     id: "toggle",
-    title: I18n.T("command.toggle.on"),
+    get title() {
+      return settings.Get().enabled ? I18n.T("command.toggle.off") : I18n.T("command.toggle.on")
+    },
     section: "prompt",
     keywords: "suggestion autocomplete next prompt",
-    run: () => setEnabled(!settings.Get().enabled),
+    enabled: () => true,
+    run: () => {
+      setEnabled(!settings.Get().enabled)
+      return true
+    },
   })
 
   // --- settings page -----------------------------------------------------------------------------
