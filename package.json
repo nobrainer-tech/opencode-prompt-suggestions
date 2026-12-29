@@ -27,7 +27,8 @@
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "bun test && tsc --noEmit"
+    "prepublishOnly": "bun test && tsc --noEmit",
+    "start": "echo \"opencode-prompt-suggestions is a Desktop GUI plugin: open OpenCode Desktop with --plugin-dir gui or add the package to plugins\""
   },
   "devDependencies": {
     "@opencode/plugin": "2.7.0",
