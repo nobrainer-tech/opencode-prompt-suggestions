@@ -8,6 +8,8 @@ Press **Tab** to put it in the prompt, edit it if you like, and send it yourself
 
 ![A suggestion above the prompt, then Tab puts it in](https://raw.githubusercontent.com/nobrainer-tech/opencode-prompt-suggestions/main/docs/demo.gif)
 
+*The animations below show the UI from 0.1 before the port to the OpenCode Desktop Psychoscript API; the look of the pill and the settings page are the same in 0.2.*
+
 Real suggestions from Claude Sonnet 5.5:
 
 | The agent's last reply | Suggestion |
@@ -67,6 +69,8 @@ turn stays quiet. **Settings › Prompt suggestions** counts every request when 
 every reply that arrives, including replies that were never shown. The plugin stores only those counts and turn ids,
 never prompt or suggestion text.
 
+*Screenshot from 0.1; 0.2 keeps the same settings page inside the host's settings frame.*
+
 <img src="https://raw.githubusercontent.com/nobrainer-tech/opencode-prompt-suggestions/main/docs/settings.png" alt="Settings page with the switch and usage counts" width="560">
 
 ## How it works
@@ -114,3 +118,14 @@ Third-party GUI plugins run in OpenCode Desktop only; the web app and the TUI do
 ## License
 
 MIT
+
+## Verification in 0.2.0
+
+What was checked on OpenCode Desktop 2.6.7 (macOS, release binary, isolated profile with `--plugin-dir gui`) and recorded under `verify/desktop/`:
+
+- `load-plugin-index.txt`: `--plugin-index` lists `opencode-prompt-suggestions 0.2.0 (contract 1.23, Dev, On)`, its three commands (`use` [tab], `dismiss` [escape], `toggle`) and both settings search entries. No legacy `.cjs` warning.
+- `negative-control-legacy-warning.txt`: the server log lines for the 0.1.1 `.cjs` package: `legacy Electron .cjs GUI bundle is no longer supported; migrate to Psychoscript plugin.toml`.
+- `settings-page-transcript.txt` and `settings-page.png`: the settings page rendered inside the host frame; the switch toggles (control fill `#5c5c5cff` ↔ `#3b5cf6ff`) and the reset button dispatches.
+- `server-api-transcript.txt`: against a real `opencode-cli serve` 2.6.7, `GET /api/session/{id}/message`, `/permission`, `/form` and `POST /api/session/{id}/generate` (returns `text`, `tokens`, `cost`; adds no message to the session).
+
+Not checked end to end in the release app: the pill after a finished turn and Tab/Esc on it. The isolated profile of the release binary only shows its bundled fixture sessions, with no routed session and no composer (`Sessions.Routed()` is `null`), so the plugin's pill never has a turn to show there; that flow is covered by `machine.test.ts` and `gui/checks.test.ts` only.

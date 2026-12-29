@@ -1,0 +1,6 @@
+POST /api/session -> 200 id=ses_d3d3a14f0ffe9357uCyj0MiPA4
+GET /api/session/ses_d3d3a14f0ffe9357uCyj0MiPA4/message?order=desc&limit=6 -> 200 {"data":[],"cursor":{"previous":null,"next":null}}
+GET /api/session/ses_d3d3a14f0ffe9357uCyj0MiPA4/permission -> 200 {"data":[]}
+GET /api/session/ses_d3d3a14f0ffe9357uCyj0MiPA4/form -> 200 {"data":[]}
+POST /api/session/ses_d3d3a14f0ffe9357uCyj0MiPA4/generate -> 200 text='hello' tokens={'input': 2757, 'output': 3, 'reasoning': 14, 'cache': {'read': 3328, 'write': 0}} cost=0
+messages after generate -> count=0 (generate adds no history)

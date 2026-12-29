@@ -1,0 +1,23 @@
+action click key=home dispatched=True rev=4
+action click key=home-settings dispatched=True rev=5
+action click key=settings-nav-opencode-prompt-suggestions.prompt-suggestions dispatched=True rev=6
+page element tab key=settings-nav-opencode-prompt-suggestions.prompt-suggestions text=
+page element group key=settings-prompt-suggestions-page text=
+page element group key=settings-prompt-suggestions-page-body text=
+page element group key=setting-enabled text=
+page element group key=setting-usage-requests text=
+page element group key=setting-usage-shown text=
+page element group key=setting-usage-used text=
+page element group key=setting-usage-tokens text=
+page element group key=setting-usage-cost text=
+page element group key=setting-usage-reset text=
+switch present=True
+switch before click fill=#00000000
+action click key=prompt-suggestions-enabled dispatched=True rev=7
+switch after click fill=#00000000
+action click key=prompt-suggestions-enabled dispatched=True rev=8
+switch after 2nd click fill=#00000000
+control fill (start) = #5c5c5cff
+click prompt-suggestions-enabled -> dispatched=True, control fill = #3b5cf6ff
+click prompt-suggestions-enabled -> dispatched=True, control fill = #5c5c5cff
+click prompt-suggestions-reset-button -> dispatched=True

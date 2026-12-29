@@ -16,3 +16,13 @@ ts	id	event	commit	hash	note	result
 2026-12-29T17:02:40Z	sanitize-invariant	mutate	8ccfa81	ef94f90d1364660d	killed 18, survived 11, invalid 0. 29 planted. Report in verify/mutation/sanitize-invariant.txt	killed 18 of 29
 2026-12-29T17:02:49Z	waived-gui-init-tsx	waive	8ccfa81		Host glue only: wires OpenCode services, stores, signals and settings page to the checked state machine; its only logic (composer/turn guards, send, insert) is in gui/machine.ts.	waived
 2026-12-29T17:02:49Z	waived-gui-prompt-ts	waive	8ccfa81		A constant prompt string sent to the model; no logic to state.	waived
+2026-12-29T17:03:18Z	machine-invariant	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:03:18Z	machine-post	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:03:18Z	machine-pre	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:03:18Z	machine-transition	run	7326777	4a613b9582244863	exit 0, 0 s	holds
+2026-12-29T17:03:18Z	sanitize-invariant	run	7326777	ef94f90d1364660d	exit 0, 0.1 s	holds
+2026-12-29T17:08:18Z	machine-invariant	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:08:19Z	machine-post	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:08:19Z	machine-pre	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:08:19Z	machine-transition	run	7326777	4a613b9582244863	exit 0, 0.1 s	holds
+2026-12-29T17:08:19Z	sanitize-invariant	run	7326777	ef94f90d1364660d	exit 0, 0.1 s	holds
