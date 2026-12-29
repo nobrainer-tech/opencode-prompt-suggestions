@@ -1,4 +1,4 @@
-export default {
+{
   "pill.title": "Proponowana następna wiadomość.",
   "pill.use": "{{key}}, żeby użyć.",
   "pill.dismiss": "{{key}}, żeby odrzucić.",
@@ -12,11 +12,9 @@ export default {
   "command.toggle.on": "Włącz podpowiedzi wiadomości",
   "command.toggle.off": "Wyłącz podpowiedzi wiadomości",
   "settings.title": "Podpowiedzi wiadomości",
-  "settings.description":
-    "Gdy agent skończy turę, wtyczka proponuje wiadomość, którą najpewniej wyślesz jako następną. Tab wstawia ją do pola; nic nie zostaje wysłane, dopóki sam jej nie wyślesz.",
+  "settings.description": "Gdy agent skończy turę, wtyczka proponuje wiadomość, którą najpewniej wyślesz jako następną. Tab wstawia ją do pola; nic nie zostaje wysłane, dopóki sam jej nie wyślesz.",
   "settings.enabled": "Podpowiadaj następną wiadomość",
-  "settings.enabled.description":
-    "Po każdej skończonej turze idzie jedno krótkie zapytanie do modelu tej sesji, z jej kontekstem, więc dostawca może za nie naliczyć opłatę. Nic nie trafia do rozmowy.",
+  "settings.enabled.description": "Po każdej skończonej turze idzie jedno krótkie zapytanie do modelu tej sesji, z jej kontekstem, więc dostawca może za nie naliczyć opłatę. Nic nie trafia do rozmowy.",
   "settings.usage": "Zużycie na tym komputerze",
   "settings.usage.requests": "Zapytania",
   "settings.usage.shown": "Pokazane podpowiedzi",
@@ -24,5 +22,5 @@ export default {
   "settings.usage.tokens": "Tokeny",
   "settings.usage.cost": "Koszt",
   "settings.usage.reset": "Wyzeruj",
-  "toast.failed": "Brak podpowiedzi: {{message}}",
-} as const
+  "toast.failed": "Brak podpowiedzi: {{message}}"
+}

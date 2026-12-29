@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { initialState, requesting, suggestion, transition, type Event, type State } from "./machine"
+import { initialState, requesting, suggestion, transition, type Event, type State } from "./gui/machine"
 
 const run = (state: State, ...events: Event[]) =>
   events.reduce<{ state: State; effects: ReturnType<typeof transition>["effects"][number][] }>(
