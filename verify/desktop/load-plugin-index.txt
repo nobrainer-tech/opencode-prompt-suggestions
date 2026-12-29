@@ -1,0 +1,6 @@
+68:plugin index: plugin: opencode-prompt-suggestions 0.2.0 (contract 1.23, Dev, On) from /private/var/folders/q1/_gc3lk4n0zjg71skg34myv2w0000gn/T/opencode/suggestion-pr/slack/../upstream/gui
+69:plugin index: command: opencode-prompt-suggestions.use Use suggested message [tab] section Some(Prompt)
+70:plugin index: command: opencode-prompt-suggestions.dismiss Dismiss suggested message [escape] section Some(Prompt)
+71:plugin index: command: opencode-prompt-suggestions.toggle Turn on prompt suggestions [] section Some(Prompt)
+88:plugin index: settings search: Prompt Suggestions › opencode-prompt-suggestions.prompt-suggestions › Suggest my next message (enabled):  [suggestion autocomplete next prompt tab]
+89:plugin index: settings search: Prompt Suggestions › opencode-prompt-suggestions.prompt-suggestions › Usage on this computer (usage):  [cost tokens]

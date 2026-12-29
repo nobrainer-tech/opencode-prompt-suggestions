@@ -1,0 +1,469 @@
+$ bun test machine.test.ts checks.test.ts
+mutate machine-invariant
+files gui/machine.ts
+planted 300 of 381 possible edits (sampled, seed 1, at most 300).
+killed    150. The check failed on a planted defect.
+survived  150. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     150 of 300 caught of the defects that ran, 50%.
+
+survivors. Each is a defect the check did not notice.
+  gui/machine.ts:13  word: "generate" becomes "abort"
+  gui/machine.ts:13  word: "generate" becomes "usage"
+  gui/machine.ts:13  word: "generate" becomes "used"
+  gui/machine.ts:13  word: "generate" becomes "dismissed"
+  gui/machine.ts:13  word: "generate" becomes "typed"
+  gui/machine.ts:14  word: "abort" becomes "generate"
+  gui/machine.ts:14  word: "abort" becomes "insert"
+  gui/machine.ts:14  word: "abort" becomes "usage"
+  gui/machine.ts:14  word: "abort" becomes "used"
+  gui/machine.ts:14  word: "abort" becomes "dismissed"
+  gui/machine.ts:14  word: "abort" becomes "typed"
+  gui/machine.ts:15  word: "insert" becomes "abort"
+  gui/machine.ts:15  word: "insert" becomes "usage"
+  gui/machine.ts:15  word: "insert" becomes "typed"
+  gui/machine.ts:17  word: "usage" becomes "generate"
+  gui/machine.ts:17  word: "usage" becomes "abort"
+  gui/machine.ts:17  word: "usage" becomes "insert"
+  gui/machine.ts:17  word: "usage" becomes "used"
+  gui/machine.ts:17  word: "usage" becomes "dismissed"
+  gui/machine.ts:17  word: "usage" becomes "typed"
+  gui/machine.ts:20  word: "used" becomes "abort"
+  gui/machine.ts:20  word: "used" becomes "insert"
+  gui/machine.ts:20  word: "used" becomes "usage"
+  gui/machine.ts:20  word: "used" becomes "dismissed"
+  gui/machine.ts:20  word: "used" becomes "typed"
+  gui/machine.ts:20  word: "dismissed" becomes "generate"
+  gui/machine.ts:20  word: "dismissed" becomes "abort"
+  gui/machine.ts:20  word: "dismissed" becomes "insert"
+  gui/machine.ts:20  word: "dismissed" becomes "usage"
+  gui/machine.ts:20  word: "dismissed" becomes "used"
+  gui/machine.ts:20  word: "typed" becomes "abort"
+  gui/machine.ts:20  word: "typed" becomes "insert"
+  gui/machine.ts:20  word: "typed" becomes "usage"
+  gui/machine.ts:20  word: "typed" becomes "dismissed"
+  gui/machine.ts:20  word: "empty" becomes "abort"
+  gui/machine.ts:20  word: "empty" becomes "insert"
+  gui/machine.ts:20  word: "empty" becomes "usage"
+  gui/machine.ts:20  word: "empty" becomes "used"
+  gui/machine.ts:20  word: "empty" becomes "dismissed"
+  gui/machine.ts:20  word: "failed" becomes "generate"
+  gui/machine.ts:20  word: "failed" becomes "insert"
+  gui/machine.ts:20  word: "failed" becomes "dismissed"
+  gui/machine.ts:20  word: "late" becomes "generate"
+  gui/machine.ts:20  word: "late" becomes "abort"
+  gui/machine.ts:20  word: "late" becomes "usage"
+  gui/machine.ts:20  word: "late" becomes "used"
+  gui/machine.ts:20  word: "late" becomes "dismissed"
+  gui/machine.ts:20  word: "asked" becomes "generate"
+  gui/machine.ts:20  word: "asked" becomes "abort"
+  gui/machine.ts:20  word: "asked" becomes "insert"
+  gui/machine.ts:20  word: "asked" becomes "usage"
+  gui/machine.ts:20  word: "asked" becomes "used"
+  gui/machine.ts:20  word: "asked" becomes "dismissed"
+  gui/machine.ts:23  word: "requesting" becomes "generate"
+  gui/machine.ts:23  word: "requesting" becomes "usage"
+  gui/machine.ts:23  word: "requesting" becomes "used"
+  gui/machine.ts:23  word: "requesting" becomes "dismissed"
+  gui/machine.ts:24  word: "ready" becomes "abort"
+  gui/machine.ts:24  word: "ready" becomes "insert"
+  gui/machine.ts:24  word: "ready" becomes "usage"
+  gui/machine.ts:24  word: "ready" becomes "used"
+  gui/machine.ts:24  word: "ready" becomes "dismissed"
+  gui/machine.ts:25  word: "settled" becomes "abort"
+  gui/machine.ts:25  word: "settled" becomes "insert"
+  gui/machine.ts:25  word: "settled" becomes "usage"
+  gui/machine.ts:25  word: "settled" becomes "dismissed"
+  gui/machine.ts:53  word: "used" becomes "generate"
+  gui/machine.ts:53  word: "used" becomes "abort"
+  gui/machine.ts:53  word: "used" becomes "usage"
+  gui/machine.ts:53  word: "used" becomes "typed"
+  gui/machine.ts:54  word: "dismissed" becomes "generate"
+  gui/machine.ts:54  word: "dismissed" becomes "insert"
+  gui/machine.ts:54  word: "dismissed" becomes "usage"
+  gui/machine.ts:54  word: "dismissed" becomes "used"
+  gui/machine.ts:56  word: "typed" becomes "abort"
+  gui/machine.ts:56  word: "typed" becomes "insert"
+  gui/machine.ts:56  word: "typed" becomes "usage"
+  gui/machine.ts:56  word: "typed" becomes "used"
+  gui/machine.ts:60  word: "disposed" becomes "generate"
+  gui/machine.ts:60  word: "disposed" becomes "abort"
+  gui/machine.ts:60  word: "disposed" becomes "insert"
+  gui/machine.ts:60  word: "disposed" becomes "usage"
+  gui/machine.ts:60  word: "disposed" becomes "dismissed"
+  gui/machine.ts:121  word: "empty" becomes "generate"
+  gui/machine.ts:121  word: "empty" becomes "insert"
+  gui/machine.ts:121  word: "empty" becomes "used"
+  gui/machine.ts:121  word: "empty" becomes "dismissed"
+  gui/machine.ts:136  condition: entry?.status !== "requesting" || entry.attempt !== event.attempt becomes true
+  gui/machine.ts:136  operand: delete || entry.attempt !== event.attempt
+  gui/machine.ts:136  word: "requesting" becomes "abort"
+  gui/machine.ts:136  word: "requesting" becomes "insert"
+  gui/machine.ts:136  word: "requesting" becomes "usage"
+  gui/machine.ts:136  word: "requesting" becomes "dismissed"
+  gui/machine.ts:136  compare: !== becomes ===
+  gui/machine.ts:138  word: "settled" becomes "generate"
+  gui/machine.ts:138  word: "settled" becomes "abort"
+  gui/machine.ts:138  word: "settled" becomes "insert"
+  gui/machine.ts:138  word: "settled" becomes "usage"
+  gui/machine.ts:138  word: "settled" becomes "used"
+  gui/machine.ts:138  word: "failed" becomes "generate"
+  gui/machine.ts:138  word: "failed" becomes "abort"
+  gui/machine.ts:138  word: "failed" becomes "insert"
+  gui/machine.ts:138  word: "failed" becomes "usage"
+  gui/machine.ts:138  word: "failed" becomes "used"
+  gui/machine.ts:147  word: "settled" becomes "abort"
+  gui/machine.ts:147  word: "settled" becomes "usage"
+  gui/machine.ts:147  word: "settled" becomes "used"
+  gui/machine.ts:147  word: "settled" becomes "dismissed"
+  gui/machine.ts:147  word: "used" becomes "generate"
+  gui/machine.ts:147  word: "used" becomes "abort"
+  gui/machine.ts:147  word: "used" becomes "usage"
+  gui/machine.ts:147  word: "used" becomes "typed"
+  gui/machine.ts:155  operand: delete || entry.status === "settled"
+  gui/machine.ts:155  word: "settled" becomes "generate"
+  gui/machine.ts:155  word: "settled" becomes "used"
+  gui/machine.ts:155  word: "settled" becomes "dismissed"
+  gui/machine.ts:158  word: "settled" becomes "generate"
+  gui/machine.ts:158  word: "settled" becomes "abort"
+  gui/machine.ts:158  word: "settled" becomes "insert"
+  gui/machine.ts:158  word: "settled" becomes "usage"
+  gui/machine.ts:158  word: "settled" becomes "used"
+  gui/machine.ts:158  word: "settled" becomes "dismissed"
+  gui/machine.ts:158  word: "dismissed" becomes "abort"
+  gui/machine.ts:158  word: "dismissed" becomes "insert"
+  gui/machine.ts:158  word: "dismissed" becomes "usage"
+  gui/machine.ts:158  word: "dismissed" becomes "used"
+  gui/machine.ts:158  word: "dismissed" becomes "typed"
+  gui/machine.ts:167  condition: entry?.status === "settled" && entry.turn === event.turn becomes false
+  gui/machine.ts:167  operand: delete && entry.turn === event.turn
+  gui/machine.ts:167  word: "settled" becomes "abort"
+  gui/machine.ts:167  word: "settled" becomes "insert"
+  gui/machine.ts:167  word: "settled" becomes "usage"
+  gui/machine.ts:167  word: "settled" becomes "used"
+  gui/machine.ts:167  word: "settled" becomes "dismissed"
+  gui/machine.ts:167  compare: === becomes !==
+  gui/machine.ts:170  word: "settled" becomes "generate"
+  gui/machine.ts:170  word: "settled" becomes "abort"
+  gui/machine.ts:170  word: "settled" becomes "insert"
+  gui/machine.ts:170  word: "settled" becomes "usage"
+  gui/machine.ts:170  word: "settled" becomes "dismissed"
+  gui/machine.ts:170  word: "typed" becomes "generate"
+  gui/machine.ts:170  word: "typed" becomes "abort"
+  gui/machine.ts:170  word: "typed" becomes "insert"
+  gui/machine.ts:170  word: "typed" becomes "usage"
+  gui/machine.ts:170  word: "typed" becomes "dismissed"
+  gui/machine.ts:176  condition: event.enabled === state.enabled becomes false
+  gui/machine.ts:178  condition: event.enabled becomes false
+  gui/machine.ts:178  boolean: true becomes false
+  gui/machine.ts:189  condition: gone.length === 0 becomes false
+  gui/machine.ts:213  logic: && becomes ||
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  gui/machine.ts:13  word: "generate" becomes "abort"
+  survived  gui/machine.ts:13  word: "generate" becomes "usage"
+  survived  gui/machine.ts:13  word: "generate" becomes "used"
+  survived  gui/machine.ts:13  word: "generate" becomes "dismissed"
+  survived  gui/machine.ts:13  word: "generate" becomes "typed"
+  survived  gui/machine.ts:14  word: "abort" becomes "generate"
+  survived  gui/machine.ts:14  word: "abort" becomes "insert"
+  survived  gui/machine.ts:14  word: "abort" becomes "usage"
+  survived  gui/machine.ts:14  word: "abort" becomes "used"
+  survived  gui/machine.ts:14  word: "abort" becomes "dismissed"
+  survived  gui/machine.ts:14  word: "abort" becomes "typed"
+  survived  gui/machine.ts:15  word: "insert" becomes "abort"
+  survived  gui/machine.ts:15  word: "insert" becomes "usage"
+  survived  gui/machine.ts:15  word: "insert" becomes "typed"
+  survived  gui/machine.ts:17  word: "usage" becomes "generate"
+  survived  gui/machine.ts:17  word: "usage" becomes "abort"
+  survived  gui/machine.ts:17  word: "usage" becomes "insert"
+  survived  gui/machine.ts:17  word: "usage" becomes "used"
+  survived  gui/machine.ts:17  word: "usage" becomes "dismissed"
+  survived  gui/machine.ts:17  word: "usage" becomes "typed"
+  survived  gui/machine.ts:20  word: "used" becomes "abort"
+  survived  gui/machine.ts:20  word: "used" becomes "insert"
+  survived  gui/machine.ts:20  word: "used" becomes "usage"
+  survived  gui/machine.ts:20  word: "used" becomes "dismissed"
+  survived  gui/machine.ts:20  word: "used" becomes "typed"
+  survived  gui/machine.ts:20  word: "dismissed" becomes "generate"
+  survived  gui/machine.ts:20  word: "dismissed" becomes "abort"
+  survived  gui/machine.ts:20  word: "dismissed" becomes "insert"
+  survived  gui/machine.ts:20  word: "dismissed" becomes "usage"
+  survived  gui/machine.ts:20  word: "dismissed" becomes "used"
+  survived  gui/machine.ts:20  word: "typed" becomes "abort"
+  survived  gui/machine.ts:20  word: "typed" becomes "insert"
+  survived  gui/machine.ts:20  word: "typed" becomes "usage"
+  survived  gui/machine.ts:20  word: "typed" becomes "dismissed"
+  survived  gui/machine.ts:20  word: "empty" becomes "abort"
+  survived  gui/machine.ts:20  word: "empty" becomes "insert"
+  survived  gui/machine.ts:20  word: "empty" becomes "usage"
+  survived  gui/machine.ts:20  word: "empty" becomes "used"
+  survived  gui/machine.ts:20  word: "empty" becomes "dismissed"
+  survived  gui/machine.ts:20  word: "failed" becomes "generate"
+  survived  gui/machine.ts:20  word: "failed" becomes "insert"
+  survived  gui/machine.ts:20  word: "failed" becomes "dismissed"
+  survived  gui/machine.ts:20  word: "late" becomes "generate"
+  survived  gui/machine.ts:20  word: "late" becomes "abort"
+  survived  gui/machine.ts:20  word: "late" becomes "usage"
+  survived  gui/machine.ts:20  word: "late" becomes "used"
+  survived  gui/machine.ts:20  word: "late" becomes "dismissed"
+  survived  gui/machine.ts:20  word: "asked" becomes "generate"
+  survived  gui/machine.ts:20  word: "asked" becomes "abort"
+  survived  gui/machine.ts:20  word: "asked" becomes "insert"
+  survived  gui/machine.ts:20  word: "asked" becomes "usage"
+  survived  gui/machine.ts:20  word: "asked" becomes "used"
+  survived  gui/machine.ts:20  word: "asked" becomes "dismissed"
+  survived  gui/machine.ts:23  word: "requesting" becomes "generate"
+  survived  gui/machine.ts:23  word: "requesting" becomes "usage"
+  survived  gui/machine.ts:23  word: "requesting" becomes "used"
+  survived  gui/machine.ts:23  word: "requesting" becomes "dismissed"
+  survived  gui/machine.ts:24  word: "ready" becomes "abort"
+  survived  gui/machine.ts:24  word: "ready" becomes "insert"
+  survived  gui/machine.ts:24  word: "ready" becomes "usage"
+  survived  gui/machine.ts:24  word: "ready" becomes "used"
+  survived  gui/machine.ts:24  word: "ready" becomes "dismissed"
+  survived  gui/machine.ts:25  word: "settled" becomes "abort"
+  survived  gui/machine.ts:25  word: "settled" becomes "insert"
+  survived  gui/machine.ts:25  word: "settled" becomes "usage"
+  survived  gui/machine.ts:25  word: "settled" becomes "dismissed"
+  killed    gui/machine.ts:30  compare: < becomes <=. exit 1
+  survived  gui/machine.ts:53  word: "used" becomes "generate"
+  survived  gui/machine.ts:53  word: "used" becomes "abort"
+  survived  gui/machine.ts:53  word: "used" becomes "usage"
+  survived  gui/machine.ts:53  word: "used" becomes "typed"
+  survived  gui/machine.ts:54  word: "dismissed" becomes "generate"
+  survived  gui/machine.ts:54  word: "dismissed" becomes "insert"
+  survived  gui/machine.ts:54  word: "dismissed" becomes "usage"
+  survived  gui/machine.ts:54  word: "dismissed" becomes "used"
+  survived  gui/machine.ts:56  word: "typed" becomes "abort"
+  survived  gui/machine.ts:56  word: "typed" becomes "insert"
+  survived  gui/machine.ts:56  word: "typed" becomes "usage"
+  survived  gui/machine.ts:56  word: "typed" becomes "used"
+  survived  gui/machine.ts:60  word: "disposed" becomes "generate"
+  survived  gui/machine.ts:60  word: "disposed" becomes "abort"
+  survived  gui/machine.ts:60  word: "disposed" becomes "insert"
+  survived  gui/machine.ts:60  word: "disposed" becomes "usage"
+  survived  gui/machine.ts:60  word: "disposed" becomes "dismissed"
+  killed    gui/machine.ts:67  number: 0 becomes 1. exit 1
+  killed    gui/machine.ts:74  condition: entry becomes true. exit 1
+  killed    gui/machine.ts:74  condition: entry becomes false. exit 1
+  killed    gui/machine.ts:81  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:81  word: "requesting" becomes "generate". exit 1
+  killed    gui/machine.ts:81  word: "requesting" becomes "abort". exit 1
+  killed    gui/machine.ts:81  word: "requesting" becomes "usage". exit 1
+  killed    gui/machine.ts:81  word: "requesting" becomes "used". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "generate". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "insert". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "usage". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "used". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "dismissed". exit 1
+  killed    gui/machine.ts:81  word: "abort" becomes "typed". exit 1
+  killed    gui/machine.ts:86  condition: !state.enabled becomes true. exit 1
+  killed    gui/machine.ts:86  condition: !state.enabled becomes false. exit 1
+  killed    gui/machine.ts:90  condition: entry?.turn === event.turn becomes true. exit 1
+  killed    gui/machine.ts:90  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:92  condition: event.asked becomes true. exit 1
+  killed    gui/machine.ts:92  condition: event.asked becomes false. exit 1
+  killed    gui/machine.ts:94  word: "settled" becomes "generate". exit 1
+  killed    gui/machine.ts:94  word: "settled" becomes "abort". exit 1
+  killed    gui/machine.ts:94  word: "settled" becomes "insert". exit 1
+  killed    gui/machine.ts:94  word: "settled" becomes "usage". exit 1
+  killed    gui/machine.ts:94  word: "settled" becomes "used". exit 1
+  killed    gui/machine.ts:94  word: "asked" becomes "generate". exit 1
+  killed    gui/machine.ts:94  word: "asked" becomes "abort". exit 1
+  killed    gui/machine.ts:94  word: "asked" becomes "usage". exit 1
+  killed    gui/machine.ts:94  word: "asked" becomes "used". exit 1
+  killed    gui/machine.ts:94  word: "asked" becomes "dismissed". exit 1
+  killed    gui/machine.ts:97  arithmetic: + becomes -. exit 1
+  killed    gui/machine.ts:100  word: "requesting" becomes "generate". exit 1
+  killed    gui/machine.ts:100  word: "requesting" becomes "abort". exit 1
+  killed    gui/machine.ts:100  word: "requesting" becomes "insert". exit 1
+  killed    gui/machine.ts:100  word: "requesting" becomes "usage". exit 1
+  killed    gui/machine.ts:100  word: "requesting" becomes "dismissed". exit 1
+  killed    gui/machine.ts:101  word: "generate" becomes "abort". exit 1
+  killed    gui/machine.ts:101  word: "generate" becomes "insert". exit 1
+  killed    gui/machine.ts:101  word: "generate" becomes "usage". exit 1
+  killed    gui/machine.ts:101  word: "generate" becomes "dismissed". exit 1
+  killed    gui/machine.ts:110  condition: entry?.status !== "requesting" becomes true. exit 1
+  killed    gui/machine.ts:110  condition: entry?.status !== "requesting" becomes false. exit 1
+  killed    gui/machine.ts:110  compare: !== becomes ===. exit 1
+  killed    gui/machine.ts:110  word: "requesting" becomes "generate". exit 1
+  killed    gui/machine.ts:110  word: "requesting" becomes "abort". exit 1
+  killed    gui/machine.ts:110  word: "requesting" becomes "insert". exit 1
+  killed    gui/machine.ts:110  word: "requesting" becomes "usage". exit 1
+  killed    gui/machine.ts:110  word: "requesting" becomes "dismissed". exit 1
+  killed    gui/machine.ts:119  condition: entry?.status !== "requesting" || entry.attempt !== event.attempt becomes true. exit 1
+  killed    gui/machine.ts:119  condition: entry?.status !== "requesting" || entry.attempt !== event.attempt becomes false. exit 1
+  killed    gui/machine.ts:119  operand: delete entry?.status !== "requesting" ||. exit 1
+  killed    gui/machine.ts:119  operand: delete || entry.attempt !== event.attempt. exit 1
+  killed    gui/machine.ts:119  compare: !== becomes ===. exit 1
+  killed    gui/machine.ts:119  word: "requesting" becomes "generate". exit 1
+  killed    gui/machine.ts:119  word: "requesting" becomes "abort". exit 1
+  killed    gui/machine.ts:119  word: "requesting" becomes "insert". exit 1
+  killed    gui/machine.ts:119  word: "requesting" becomes "used". exit 1
+  killed    gui/machine.ts:119  logic: || becomes &&. exit 1
+  killed    gui/machine.ts:119  compare: !== becomes ===. exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "generate". exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "abort". exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "insert". exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "used". exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "dismissed". exit 1
+  killed    gui/machine.ts:120  word: "usage" becomes "typed". exit 1
+  killed    gui/machine.ts:120  boolean: false becomes true. exit 1
+  killed    gui/machine.ts:121  word: "late" becomes "generate". exit 1
+  killed    gui/machine.ts:121  word: "late" becomes "abort". exit 1
+  killed    gui/machine.ts:121  word: "late" becomes "usage". exit 1
+  killed    gui/machine.ts:121  word: "late" becomes "dismissed". exit 1
+  survived  gui/machine.ts:121  word: "empty" becomes "generate"
+  survived  gui/machine.ts:121  word: "empty" becomes "insert"
+  survived  gui/machine.ts:121  word: "empty" becomes "used"
+  survived  gui/machine.ts:121  word: "empty" becomes "dismissed"
+  killed    gui/machine.ts:123  word: "settled" becomes "generate". exit 1
+  killed    gui/machine.ts:123  word: "settled" becomes "abort". exit 1
+  killed    gui/machine.ts:123  word: "settled" becomes "insert". exit 1
+  killed    gui/machine.ts:123  word: "settled" becomes "usage". exit 1
+  killed    gui/machine.ts:123  word: "settled" becomes "used". exit 1
+  killed    gui/machine.ts:124  word: "ready" becomes "generate". exit 1
+  killed    gui/machine.ts:124  word: "ready" becomes "usage". exit 1
+  killed    gui/machine.ts:124  word: "ready" becomes "used". exit 1
+  killed    gui/machine.ts:124  word: "ready" becomes "dismissed". exit 1
+  killed    gui/machine.ts:128  word: "usage" becomes "generate". exit 1
+  killed    gui/machine.ts:128  word: "usage" becomes "abort". exit 1
+  killed    gui/machine.ts:128  word: "usage" becomes "insert". exit 1
+  killed    gui/machine.ts:128  word: "usage" becomes "used". exit 1
+  killed    gui/machine.ts:128  word: "usage" becomes "dismissed". exit 1
+  killed    gui/machine.ts:128  word: "ready" becomes "generate". exit 1
+  killed    gui/machine.ts:128  word: "ready" becomes "abort". exit 1
+  killed    gui/machine.ts:128  word: "ready" becomes "usage". exit 1
+  killed    gui/machine.ts:128  word: "ready" becomes "used". exit 1
+  killed    gui/machine.ts:128  word: "ready" becomes "dismissed". exit 1
+  survived  gui/machine.ts:136  condition: entry?.status !== "requesting" || entry.attempt !== event.attempt becomes true
+  killed    gui/machine.ts:136  condition: entry?.status !== "requesting" || entry.attempt !== event.attempt becomes false. exit 1
+  survived  gui/machine.ts:136  operand: delete || entry.attempt !== event.attempt
+  killed    gui/machine.ts:136  compare: !== becomes ===. exit 1
+  survived  gui/machine.ts:136  word: "requesting" becomes "abort"
+  survived  gui/machine.ts:136  word: "requesting" becomes "insert"
+  survived  gui/machine.ts:136  word: "requesting" becomes "usage"
+  survived  gui/machine.ts:136  word: "requesting" becomes "dismissed"
+  survived  gui/machine.ts:136  compare: !== becomes ===
+  survived  gui/machine.ts:138  word: "settled" becomes "generate"
+  survived  gui/machine.ts:138  word: "settled" becomes "abort"
+  survived  gui/machine.ts:138  word: "settled" becomes "insert"
+  survived  gui/machine.ts:138  word: "settled" becomes "usage"
+  survived  gui/machine.ts:138  word: "settled" becomes "used"
+  survived  gui/machine.ts:138  word: "failed" becomes "generate"
+  survived  gui/machine.ts:138  word: "failed" becomes "abort"
+  survived  gui/machine.ts:138  word: "failed" becomes "insert"
+  survived  gui/machine.ts:138  word: "failed" becomes "usage"
+  survived  gui/machine.ts:138  word: "failed" becomes "used"
+  killed    gui/machine.ts:141  word: "used" becomes "generate". exit 1
+  killed    gui/machine.ts:141  word: "used" becomes "abort". exit 1
+  killed    gui/machine.ts:141  word: "used" becomes "insert". exit 1
+  killed    gui/machine.ts:141  word: "used" becomes "usage". exit 1
+  killed    gui/machine.ts:141  word: "used" becomes "dismissed". exit 1
+  killed    gui/machine.ts:141  word: "used" becomes "typed". exit 1
+  killed    gui/machine.ts:144  condition: entry?.status !== "ready" becomes true. exit 1
+  killed    gui/machine.ts:144  condition: entry?.status !== "ready" becomes false. exit 1
+  killed    gui/machine.ts:144  word: "ready" becomes "generate". exit 1
+  killed    gui/machine.ts:144  word: "ready" becomes "abort". exit 1
+  killed    gui/machine.ts:144  word: "ready" becomes "insert". exit 1
+  killed    gui/machine.ts:144  word: "ready" becomes "usage". exit 1
+  killed    gui/machine.ts:144  word: "ready" becomes "used". exit 1
+  survived  gui/machine.ts:147  word: "settled" becomes "abort"
+  survived  gui/machine.ts:147  word: "settled" becomes "usage"
+  survived  gui/machine.ts:147  word: "settled" becomes "used"
+  survived  gui/machine.ts:147  word: "settled" becomes "dismissed"
+  survived  gui/machine.ts:147  word: "used" becomes "generate"
+  survived  gui/machine.ts:147  word: "used" becomes "abort"
+  survived  gui/machine.ts:147  word: "used" becomes "usage"
+  survived  gui/machine.ts:147  word: "used" becomes "typed"
+  killed    gui/machine.ts:148  word: "insert" becomes "generate". exit 1
+  killed    gui/machine.ts:148  word: "insert" becomes "abort". exit 1
+  killed    gui/machine.ts:148  word: "insert" becomes "usage". exit 1
+  killed    gui/machine.ts:148  word: "insert" becomes "used". exit 1
+  killed    gui/machine.ts:148  word: "insert" becomes "dismissed". exit 1
+  killed    gui/machine.ts:152  word: "dismissed" becomes "generate". exit 1
+  killed    gui/machine.ts:152  word: "dismissed" becomes "abort". exit 1
+  killed    gui/machine.ts:152  word: "dismissed" becomes "usage". exit 1
+  killed    gui/machine.ts:152  word: "dismissed" becomes "used". exit 1
+  killed    gui/machine.ts:152  word: "dismissed" becomes "typed". exit 1
+  killed    gui/machine.ts:155  condition: !entry || entry.status === "settled" becomes true. exit 1
+  survived  gui/machine.ts:155  operand: delete || entry.status === "settled"
+  killed    gui/machine.ts:155  compare: === becomes !==. exit 1
+  survived  gui/machine.ts:155  word: "settled" becomes "generate"
+  survived  gui/machine.ts:155  word: "settled" becomes "used"
+  survived  gui/machine.ts:155  word: "settled" becomes "dismissed"
+  survived  gui/machine.ts:158  word: "settled" becomes "generate"
+  survived  gui/machine.ts:158  word: "settled" becomes "abort"
+  survived  gui/machine.ts:158  word: "settled" becomes "insert"
+  survived  gui/machine.ts:158  word: "settled" becomes "usage"
+  survived  gui/machine.ts:158  word: "settled" becomes "used"
+  survived  gui/machine.ts:158  word: "settled" becomes "dismissed"
+  survived  gui/machine.ts:158  word: "dismissed" becomes "abort"
+  survived  gui/machine.ts:158  word: "dismissed" becomes "insert"
+  survived  gui/machine.ts:158  word: "dismissed" becomes "usage"
+  survived  gui/machine.ts:158  word: "dismissed" becomes "used"
+  survived  gui/machine.ts:158  word: "dismissed" becomes "typed"
+  killed    gui/machine.ts:163  word: "typed" becomes "generate". exit 1
+  killed    gui/machine.ts:163  word: "typed" becomes "abort". exit 1
+  killed    gui/machine.ts:163  word: "typed" becomes "insert". exit 1
+  killed    gui/machine.ts:163  word: "typed" becomes "usage". exit 1
+  killed    gui/machine.ts:163  word: "typed" becomes "used". exit 1
+  killed    gui/machine.ts:163  word: "typed" becomes "dismissed". exit 1
+  killed    gui/machine.ts:167  condition: entry?.status === "settled" && entry.turn === event.turn becomes true. exit 1
+  survived  gui/machine.ts:167  condition: entry?.status === "settled" && entry.turn === event.turn becomes false
+  killed    gui/machine.ts:167  operand: delete entry?.status === "settled" &&. exit 1
+  survived  gui/machine.ts:167  operand: delete && entry.turn === event.turn
+  killed    gui/machine.ts:167  compare: === becomes !==. exit 1
+  survived  gui/machine.ts:167  word: "settled" becomes "abort"
+  survived  gui/machine.ts:167  word: "settled" becomes "insert"
+  survived  gui/machine.ts:167  word: "settled" becomes "usage"
+  survived  gui/machine.ts:167  word: "settled" becomes "used"
+  survived  gui/machine.ts:167  word: "settled" becomes "dismissed"
+  killed    gui/machine.ts:167  logic: && becomes ||. exit 1
+  survived  gui/machine.ts:167  compare: === becomes !==
+  survived  gui/machine.ts:170  word: "settled" becomes "generate"
+  survived  gui/machine.ts:170  word: "settled" becomes "abort"
+  survived  gui/machine.ts:170  word: "settled" becomes "insert"
+  survived  gui/machine.ts:170  word: "settled" becomes "usage"
+  survived  gui/machine.ts:170  word: "settled" becomes "dismissed"
+  survived  gui/machine.ts:170  word: "typed" becomes "generate"
+  survived  gui/machine.ts:170  word: "typed" becomes "abort"
+  survived  gui/machine.ts:170  word: "typed" becomes "insert"
+  survived  gui/machine.ts:170  word: "typed" becomes "usage"
+  survived  gui/machine.ts:170  word: "typed" becomes "dismissed"
+  survived  gui/machine.ts:176  condition: event.enabled === state.enabled becomes false
+  killed    gui/machine.ts:176  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:178  condition: event.enabled becomes true. exit 1
+  survived  gui/machine.ts:178  condition: event.enabled becomes false
+  survived  gui/machine.ts:178  boolean: true becomes false
+  killed    gui/machine.ts:181  boolean: false becomes true. exit 1
+  killed    gui/machine.ts:189  condition: gone.length === 0 becomes true. exit 1
+  survived  gui/machine.ts:189  condition: gone.length === 0 becomes false
+  killed    gui/machine.ts:189  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:189  number: 0 becomes 1. exit 1
+  killed    gui/machine.ts:197  word: "disposed" becomes "generate". exit 1
+  killed    gui/machine.ts:197  word: "disposed" becomes "abort". exit 1
+  killed    gui/machine.ts:197  word: "disposed" becomes "insert". exit 1
+  killed    gui/machine.ts:197  word: "disposed" becomes "usage". exit 1
+  killed    gui/machine.ts:197  word: "disposed" becomes "dismissed". exit 1
+  killed    gui/machine.ts:206  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:206  word: "ready" becomes "generate". exit 1
+  killed    gui/machine.ts:206  word: "ready" becomes "insert". exit 1
+  killed    gui/machine.ts:206  word: "ready" becomes "usage". exit 1
+  killed    gui/machine.ts:206  word: "ready" becomes "dismissed". exit 1
+  killed    gui/machine.ts:206  compare: === becomes !==. exit 1
+  killed    gui/machine.ts:213  word: "requesting" becomes "generate". exit 1
+  killed    gui/machine.ts:213  word: "requesting" becomes "abort". exit 1
+  killed    gui/machine.ts:213  word: "requesting" becomes "insert". exit 1
+  killed    gui/machine.ts:213  word: "requesting" becomes "usage". exit 1
+  killed    gui/machine.ts:213  word: "requesting" becomes "dismissed". exit 1
+  survived  gui/machine.ts:213  logic: && becomes ||
+  killed    gui/machine.ts:213  compare: === becomes !==. exit 1

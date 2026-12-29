@@ -1,0 +1,41 @@
+# made by 100x verify mutate
+# command: bun test sanitize.test.ts checks.test.ts
+# defect: gui/sanitize.ts:2 number: 200 becomes 201
+# exit: 1
+# digest: cdfd0e35f15c0401
+FAIL  sanitize-invariant. a planted defect made the check fail at gui/sanitize.ts:2: number: 200 becomes 201 (exit 1)
+bun test v1.4.5 (a7733435c)
+
+gui/checks.test.ts:
+127 |     for (const reply of replies) {
+128 |       const text = sanitize(reply)
+129 | 
+130 |       if (text === undefined) continue
+131 |       expect(text.length).toBeGreaterThan(0)
+132 |       expect(text.length).toBeLessThanOrEqual(200)
+                                ^
+error: expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 200
+Received: 201
+
+      at <anonymous> (<project>/gui/checks.test.ts:132:27)
+(fail) sanitize stays inside its bounds > every reply sanitizes to undefined, empty-free, non-NONE text of at most MAX_LENGTH [0.56ms]
+134 |     }
+135 |   })
+136 | 
+137 |   test("a perennial length defect is refused, never cut to fit", () => {
+138 |     expect(sanitize("z".repeat(200))).toBe("z".repeat(200))
+139 |     expect(sanitize("z".repeat(201))).toBeUndefined()
+                                            ^
+error: expect(received).toBeUndefined()
+
+Received: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+
+      at <anonymous> (<project>/gui/checks.test.ts:139:39)
+(fail) sanitize stays inside its bounds > a perennial length defect is refused, never cut to fit [0.46ms]
+
+ 25 pass
+ 2 fail
+ 357 expect() calls
+Ran 27 tests across 2 files. [43.00ms]

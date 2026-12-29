@@ -1,16 +1,37 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
+    "module": "Preserve",
     "moduleResolution": "Bundler",
-    "jsx": "preserve",
-    "jsxImportSource": "solid-js",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true,
+    "jsx": "react",
+    "jsxFactory": "__rune_jsx",
+    "jsxFragmentFactory": "__rune_frag",
+    "allowJs": true,
+    "checkJs": false,
     "noEmit": true,
-    "lib": ["ES2023", "DOM"],
-    "types": ["vite/client", "bun"]
+    "strict": false,
+    "lib": [
+      "ES2023"
+    ],
+    "types": [
+      "bun"
+    ],
+    "skipLibCheck": true,
+    "paths": {
+      "@opencode/plugin": [
+        "./node_modules/@opencode/plugin/gui-experimental/types/plugin.d.ts"
+      ],
+      "@opencode/ui": [
+        "./node_modules/@opencode/plugin/gui-experimental/types/ui.d.ts"
+      ]
+    }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [
+    "gui/**/*.ts",
+    "gui/**/*.tsx",
+    "*.test.ts"
+  ],
+  "files": [
+    "./node_modules/@opencode/plugin/gui-experimental/opencode.d.ts"
+  ]
 }

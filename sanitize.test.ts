@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { MAX_LENGTH, sanitize } from "./sanitize"
+import { MAX_LENGTH, sanitize } from "./gui/sanitize"
 
 test.each([
   ["Run the tests", "Run the tests"],

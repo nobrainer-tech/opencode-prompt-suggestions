@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: bun test machine.test.ts checks.test.ts
+# defect: gui/machine.ts:30 compare: < becomes <=
+# exit: 1
+# digest: 89a164f1c176e2bf
+FAIL  machine-post. a planted defect made the check fail at gui/machine.ts:30: compare: < becomes <= (exit 1)
+bun test v1.4.5 (a7733435c)
+
+machine.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+30 |   readonly entries: Readonly<Record<=string, Entry>>
+                                         ^
+error: Unexpected =
+    at <project>/gui/machine.ts:30:37
+-------------------------------
+
+
+gui/checks.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+-------------------------------
+
+
+ 0 pass
+ 2 fail
+ 2 errors
+Ran 2 tests across 2 files. [16.00ms]

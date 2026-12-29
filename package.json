@@ -1,6 +1,6 @@
 {
   "name": "opencode-prompt-suggestions",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Your next message, suggested after every turn in OpenCode Desktop, like Claude Code's prompt suggestions and Codex's composer predictions. Tab to use it.",
   "type": "module",
   "license": "MIT",
@@ -17,30 +17,23 @@
     "autocomplete"
   ],
   "exports": {
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
-    "dist",
+    "gui",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build",
-    "dev": "vite build --watch",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "e2e": "bun e2e/desktop.ts",
-    "prepublishOnly": "bun test && tsc --noEmit && vite build"
+    "prepublishOnly": "bun test && tsc --noEmit",
+    "start": "echo \"opencode-prompt-suggestions is a Desktop GUI plugin: open OpenCode Desktop with --plugin-dir gui or add the package to plugins\""
   },
   "devDependencies": {
+    "@opencode/plugin": "2.7.0",
     "@types/bun": "^1.3.0",
-    "effect": "4.1.0",
-    "playwright": "1.57.0",
-    "solid-js": "^1.9.9",
-    "typescript": "^5.9.3",
-    "vite": "^7.1.0",
-    "vite-plugin-solid": "^2.11.10",
-    "@opencode/plugin": "2.4.4"
+    "typescript": "^5.9.3"
   },
   "author": "Arkadiusz Mastalerz",
   "repository": {
@@ -52,6 +45,6 @@
     "url": "https://github.com/nobrainer-tech/opencode-prompt-suggestions/issues"
   },
   "engines": {
-    "opencode": ">=2.4.0"
+    "opencode": ">=2.6.0"
   }
 }

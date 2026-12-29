@@ -1,0 +1,21 @@
+id = "opencode-prompt-suggestions"
+name = "Prompt Suggestions"
+version = "0.2.0"
+contract = "1.23"
+description = "Suggests your next message after every finished turn. Tab to use it."
+entry = "init.tsx"
+authors = ["Arkadiusz Mastalerz"]
+homepage = "https://github.com/nobrainer-tech/opencode-prompt-suggestions"
+license = "MIT"
+
+# One short request per finished turn, to the session's own model.
+capabilities = ["server-write"]
+
+[[stores]]
+name = "settings"
+
+[[stores]]
+name = "usage"
+
+[[stores]]
+name = "asked"
